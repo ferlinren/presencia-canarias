@@ -91,7 +91,7 @@ export default function MunicipiosMap(p: Props) {
       const vp = new WebMercatorViewport({ width: size.w, height: size.h });
       const pad = Math.min(48, size.w / 10, size.h / 10);
       // leave room on the right for the legend (bottom-right) and on top for the map controls
-      const padding = { top: pad + 30, bottom: pad, left: pad, right: Math.min(200, size.w * 0.22) };
+      const padding = { top: pad + 30, bottom: pad, left: pad, right: size.w > 700 ? Math.min(200, size.w * 0.22) : pad };
       const { longitude, latitude, zoom } = vp.fitBounds(fit.bounds, { padding });
       p.onViewStateChange({ ...p.viewState, longitude, latitude, zoom: Math.min(zoom, fit.maxZoom ?? 12), transitionDuration: 500 } as MapViewState);
     }, 60);
