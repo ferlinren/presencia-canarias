@@ -100,8 +100,10 @@ export default function MercadosTab({ data, f, setF, fit }: { data: AppData; f: 
   }, [f.municipio, setF]);
 
   const [localFit, setLocalFit] = useState<FitRequest | undefined>(undefined);
-  const fitNow = localFit && localFit.seq > fit.seq ? localFit : fit;
-  const nextSeq = () => Math.max(fit.seq, localFit?.seq ?? 0) + 1;
+  // a new global fit (island filter, search) always wins over a local one
+  useEffect(() => setLocalFit(undefined), [fit.seq]);
+  const fitNow = localFit ?? fit;
+  const nextSeq = () => Date.now();
   const verTodo = () => setLocalFit({ bounds: CANARIAS_BOUNDS, seq: nextSeq() });
   // entering / leaving compare changes the map width: re-frame the current scope
   const firstRender = useRef(true);

@@ -61,6 +61,10 @@ interface Props {
   onSelect: (cod: string) => void;
   tooltip: (cod: string) => ReactNode;
   idSuffix?: string;
+  /** drawn above the municipalities, below the labels */
+  extraLayers?: any[];
+  /** fill opacity 0-255 for the choropleth (lower when points sit on top) */
+  fillAlpha?: number;
   children?: ReactNode;
 }
 
@@ -118,7 +122,8 @@ export default function MunicipiosMap(p: Props) {
     if (!p.inScope(cod)) return OUT_OF_SCOPE;
     const v = p.values.get(cod);
     if (v == null || !isFinite(v)) return NO_DATA;
-    return rampRgb[classify(v, p.breaks)];
+    const c = rampRgb[classify(v, p.breaks)];
+    return p.fillAlpha != null ? ([...c, p.fillAlpha] as any) : c;
   };
   const showMuniLabels = p.viewState.zoom >= ISLAND_LABEL_ZOOM;
   const sfx = p.idSuffix ?? '';
@@ -136,7 +141,7 @@ export default function MunicipiosMap(p: Props) {
       getLineWidth: 0.8,
       autoHighlight: true,
       highlightColor: [11, 42, 74, 50],
-      updateTriggers: { getFillColor: [p.values, p.breaks, p.ramp, p.inScope] },
+      updateTriggers: { getFillColor: [p.values, p.breaks, p.ramp, p.inScope, p.fillAlpha] },
       transitions: { getFillColor: 350 },
     }),
     new GeoJsonLayer({
@@ -148,6 +153,7 @@ export default function MunicipiosMap(p: Props) {
       lineWidthUnits: 'pixels',
       getLineWidth: 3.5,
     }),
+    ...(p.extraLayers ?? []),
     showMuniLabels
       ? new TextLayer({
           id: `muni-labels${sfx}`,
@@ -193,8 +199,8 @@ export default function MunicipiosMap(p: Props) {
         controller={{ dragRotate: false, touchRotate: false }}
         layers={layers}
         getCursor={({ isHovering }) => (isHovering ? 'pointer' : 'grab')}
-        onHover={(info) => setHover(info.object ? { x: info.x, y: info.y, cod: (info.object as any).properties.cod } : null)}
-        onClick={(info) => info.object && p.onSelect((info.object as any).properties.cod)}
+        onHover={(info) => setHover((info.object as any)?.properties?.cod ? { x: info.x, y: info.y, cod: (info.object as any).properties.cod } : null)}
+        onClick={(info) => (info.object as any)?.properties?.cod && p.onSelect((info.object as any).properties.cod)}
       >
         <MaplibreMap mapStyle={BASEMAP} />
       </DeckGL>

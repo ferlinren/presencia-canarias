@@ -7,7 +7,7 @@ export const cartoConfig = {
   connectionName: (import.meta.env.VITE_CONNECTION_NAME as string) || 'carto_dw',
 };
 
-export type SqlKey = Exclude<keyof typeof SQL, '_comment'>;
+export type SqlKey = Exclude<keyof typeof SQL, '_comment' | '_tables'>;
 
 /** Runs one of the granted queries (text must stay identical to the token grant). */
 export async function runSql<T = Record<string, unknown>>(key: SqlKey, queryParameters?: Record<string, string>): Promise<T[]> {

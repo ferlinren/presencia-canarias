@@ -17,6 +17,8 @@ for (const [k, q] of Object.entries(sql)) {
   if (k.startsWith('_')) continue;
   args.push('--connection', 'carto_dw', '--source', q);
 }
+// whole tables read as map tiles (vectorTableSource)
+for (const t of sql._tables ?? []) args.push('--connection', 'carto_dw', '--source', t);
 args.push('--apis', 'sql,maps', '--referers', referers.join(','));
 
 const out = JSON.parse(execFileSync('carto', args, { encoding: 'utf8' }));

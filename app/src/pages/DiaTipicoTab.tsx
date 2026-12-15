@@ -97,8 +97,10 @@ export default function DiaTipicoTab({ data, f, setF, fit }: { data: AppData; f:
   }, [byCod, s.mapCods]);
 
   const [localFit, setLocalFit] = useState<FitRequest | undefined>(undefined);
-  const fitNow = localFit && localFit.seq > fit.seq ? localFit : fit;
-  const verTodo = () => setLocalFit({ bounds: (f.isla && islandBounds(data).get(f.isla)) || CANARIAS_BOUNDS, seq: Math.max(fit.seq, localFit?.seq ?? 0) + 1 });
+  // a new global fit (island filter, search) always wins over a local one
+  useEffect(() => setLocalFit(undefined), [fit.seq]);
+  const fitNow = localFit ?? fit;
+  const verTodo = () => setLocalFit({ bounds: (f.isla && islandBounds(data).get(f.isla)) || CANARIAS_BOUNDS, seq: Date.now() });
 
   const tooltip = (cod: string) => {
     const m = data.muniByCod.get(cod)!;

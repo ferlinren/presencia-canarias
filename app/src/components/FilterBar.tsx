@@ -59,7 +59,9 @@ export default function FilterBar({ data, f, setF, onIsla, onMunicipio, onClear 
       <div className="chips-row">
         {f.tab === 'dia' ? (
           <p className="chips-note">La presencia por hora no se desglosa por mercado: esta vista muestra a toda la población presente.</p>
-        ) : compare ? (
+        ) : f.tab === 'presion' ? (
+          <p className="chips-note">La presión turística cuenta a todos los visitantes, sin distinguir mercado.</p>
+        ) : compare && f.tab === 'mercados' ? (
           <div className="compare-pickers">
             <MarketSelect data={data} label="Mapa izquierdo" value={f.mercado!} other={f.mercado2!} onChange={(m) => setF({ mercado: m })} />
             <MarketSelect data={data} label="Mapa derecho" value={f.mercado2!} other={f.mercado!} onChange={(m) => setF({ mercado2: m })} />

@@ -16,6 +16,9 @@ export interface Filters {
   poblacion: Poblacion;
   metrica: Metrica;
   tab: Tab;
+  /** Antes y después: 'before' period key ('' = same period last year) and campaign id */
+  antes: string;
+  camp: string;
 }
 
 export const DEFAULT_FILTERS: Filters = {
@@ -27,6 +30,8 @@ export const DEFAULT_FILTERS: Filters = {
   poblacion: 'visitantes',
   metrica: 'volumen',
   tab: 'mercados',
+  antes: '',
+  camp: '',
 };
 
 interface Route { page: Page; filters: Filters }
@@ -45,6 +50,8 @@ function parseHash(): Route {
   if (p.get('poblacion')) f.poblacion = p.get('poblacion') as Poblacion;
   if (p.get('metrica')) f.metrica = p.get('metrica') as Metrica;
   if (p.get('tab')) f.tab = p.get('tab') as Tab;
+  if (p.get('antes')) f.antes = p.get('antes')!;
+  if (p.get('camp')) f.camp = p.get('camp')!;
   return { page, filters: f };
 }
 
@@ -58,6 +65,8 @@ function toHash({ page, filters: f }: Route) {
   if (f.municipio) p.set('municipio', f.municipio);
   if (f.poblacion !== 'visitantes') p.set('poblacion', f.poblacion);
   if (f.metrica !== 'volumen') p.set('metrica', f.metrica);
+  if (f.antes) p.set('antes', f.antes);
+  if (f.camp) p.set('camp', f.camp);
   const qs = p.toString();
   return `#/${page}${qs ? `?${qs}` : ''}`;
 }
@@ -102,5 +111,6 @@ export function activeFilterCount(f: Filters) {
   if (f.mercado2) n++;
   if (f.periodo !== DEFAULT_FILTERS.periodo) n++;
   if (f.poblacion !== 'visitantes') n++;
+  if (f.camp) n++;
   return n;
 }

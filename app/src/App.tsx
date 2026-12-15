@@ -5,13 +5,15 @@ import FilterBar from './components/FilterBar';
 import Glossary from './components/Glossary';
 import MercadosTab from './pages/MercadosTab';
 import DiaTipicoTab from './pages/DiaTipicoTab';
+import AntesDespuesTab from './pages/AntesDespuesTab';
+import PresionTab from './pages/PresionTab';
 import { CANARIAS_BOUNDS, islandBounds, muniBounds, type FitRequest } from './components/MunicipiosMap';
 
 const TABS: { id: Tab; label: string; ready: boolean }[] = [
   { id: 'mercados', label: 'Mercados', ready: true },
   { id: 'dia', label: 'Un día típico', ready: true },
-  { id: 'antes', label: 'Antes y después', ready: false },
-  { id: 'presion', label: 'Presión y vivienda', ready: false },
+  { id: 'antes', label: 'Antes y después', ready: true },
+  { id: 'presion', label: 'Presión y vivienda', ready: true },
 ];
 
 export default function App() {
@@ -91,6 +93,10 @@ export default function App() {
                 <MercadosTab data={data} f={f} setF={setFilters} fit={fit} />
               ) : f.tab === 'dia' ? (
                 <DiaTipicoTab data={data} f={f} setF={setFilters} fit={fit} />
+              ) : f.tab === 'antes' ? (
+                <AntesDespuesTab data={data} f={f} setF={setFilters} fit={fit} />
+              ) : f.tab === 'presion' ? (
+                <PresionTab data={data} f={f} setF={setFilters} fit={fit} />
               ) : (
                 <Soon tab={TABS.find((t) => t.id === f.tab)!.label} back={() => setFilters({ tab: 'mercados' })} />
               )}
