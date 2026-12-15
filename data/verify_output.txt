@@ -1,0 +1,73 @@
+=== 1. mercado diaria vs presencia diaria (esperado 0 en todo)
+{'intl_mal': 0, 'pen_mal': 0, 'can_mal': 0, 'total_mal': 0, 'filas': 64240}
+=== 2. mercado mensual vs presencia mensual: diferencia maxima en internacionales (<=1)
+{'dif_max': 0.7999999999999545}
+=== 3. origen nacional vs mensual: diferencia maxima por isla y mes (<=1) y numero de provincias (50)
+{'dif_max': 1.4551915228366852e-11, 'isla_mes': 168, 'provincias': 50}
+=== 4a. top 3 municipios por cuota, feb-26
+{'mercado_id': 'alemania', 'top3': 'Alajeró (La Gomera) 38.4% | Vallehermoso (La Gomera) 38.3% | Pájara (Fuerteventura) 38.0%'}
+{'mercado_id': 'francia', 'top3': 'Antigua (Fuerteventura) 6.6% | La Oliva (Fuerteventura) 5.5% | El Rosario (Tenerife) 5.4%'}
+{'mercado_id': 'irlanda', 'top3': 'Tías (Lanzarote) 4.5% | Teguise (Lanzarote) 3.9% | Yaiza (Lanzarote) 2.6%'}
+{'mercado_id': 'italia', 'top3': 'La Oliva (Fuerteventura) 5.1% | Guía de Isora (Tenerife) 4.8% | Arona (Tenerife) 3.8%'}
+{'mercado_id': 'nordicos', 'top3': 'Mogán (Gran Canaria) 41.7% | San Bartolomé de Tirajana (Gran Canaria) 33.4% | Arona (Tenerife) 19.3%'}
+{'mercado_id': 'paises_bajos', 'top3': 'Guía de Isora (Tenerife) 6.0% | Santiago del Teide (Tenerife) 5.3% | Fasnia (Tenerife) 4.3%'}
+{'mercado_id': 'polonia', 'top3': 'Arona (Tenerife) 3.5% | San Bartolomé de Tirajana (Gran Canaria) 3.1% | Guía de Isora (Tenerife) 3.1%'}
+{'mercado_id': 'reino_unido', 'top3': 'Tías (Lanzarote) 45.3% | Yaiza (Lanzarote) 44.7% | Teguise (Lanzarote) 41.4%'}
+=== 4a'. top 3 por volumen (turistas medios al dia), feb-26
+{'mercado_id': 'alemania', 'top3': 'San Bartolomé de Tirajana 22089 | Pájara 11679 | La Oliva 9158'}
+{'mercado_id': 'irlanda', 'top3': 'Tías 1448 | Teguise 1028 | Yaiza 758'}
+{'mercado_id': 'italia', 'top3': 'Arona 2430 | Adeje 2140 | La Oliva 1443'}
+{'mercado_id': 'nordicos', 'top3': 'San Bartolomé de Tirajana 42089 | Mogán 22220 | Arona 12331'}
+{'mercado_id': 'reino_unido', 'top3': 'Adeje 27835 | Arona 23401 | San Bartolomé de Tirajana 21133'}
+=== 4b. mes pico y minimo por mercado (Canarias, ultimos 12 meses)
+{'mercado_id': 'reino_unido', 'mes_pico': '2026-03', 'pico': 174322, 'mes_min': '2026-06', 'minimo': 152103, 'ratio': 1.1}
+{'mercado_id': 'alemania', 'mes_pico': '2026-02', 'pico': 107137, 'mes_min': '2026-06', 'minimo': 71850, 'ratio': 1.5}
+{'mercado_id': 'nordicos', 'mes_pico': '2026-02', 'pico': 119326, 'mes_min': '2026-06', 'minimo': 21213, 'ratio': 5.6}
+{'mercado_id': 'francia', 'mes_pico': '2026-08', 'pico': 27692, 'mes_min': '2025-11', 'minimo': 18530, 'ratio': 1.5}
+{'mercado_id': 'paises_bajos', 'mes_pico': '2026-01', 'pico': 22883, 'mes_min': '2026-08', 'minimo': 5483, 'ratio': 4.2}
+{'mercado_id': 'italia', 'mes_pico': '2026-08', 'pico': 56065, 'mes_min': '2026-02', 'minimo': 15081, 'ratio': 3.7}
+{'mercado_id': 'irlanda', 'mes_pico': '2026-10', 'pico': 10892, 'mes_min': '2026-08', 'minimo': 5090, 'ratio': 2.1}
+{'mercado_id': 'belgica', 'mes_pico': '2026-01', 'pico': 12843, 'mes_min': '2026-08', 'minimo': 3573, 'ratio': 3.6}
+{'mercado_id': 'polonia', 'mes_pico': '2026-03', 'pico': 15102, 'mes_min': '2026-08', 'minimo': 7032, 'ratio': 2.1}
+{'mercado_id': 'resto_europa', 'mes_pico': '2026-09', 'pico': 42227, 'mes_min': '2026-08', 'minimo': 30733, 'ratio': 1.4}
+{'mercado_id': 'resto_mundo', 'mes_pico': '2026-09', 'pico': 20012, 'mes_min': '2026-08', 'minimo': 14404, 'ratio': 1.4}
+{'mercado_id': 'peninsula', 'mes_pico': '2026-08', 'pico': 167408, 'mes_min': '2026-02', 'minimo': 66896, 'ratio': 2.5}
+{'mercado_id': 'canarias', 'mes_pico': '2026-08', 'pico': 96701, 'mes_min': '2026-01', 'minimo': 34689, 'ratio': 2.8}
+=== Polonia: crecimiento del año 2 frente al año 1 (15-20 %)
+{'yoy_polonia_pct': 18.7}
+=== Campana: Alemania en las islas de la campana, nov-25..ene-26 vs un año antes
+{'yoy_alemania_pct': 11.7, 'alemanes_dia': 10377}
+{'isla': 'La Palma', 'yoy': 14.9}
+{'isla': 'La Gomera', 'yoy': 7.9}
+{'isla': 'El Hierro', 'yoy': 7.8}
+{'isla': 'Fuerteventura', 'yoy': 3.8}
+{'isla': 'Gran Canaria', 'yoy': 0}
+=== Carnaval 2025: dia pico de visitantes canarios
+{'municipio': 'Las Palmas de Gran Canaria', 'dia_pico_2025': '2025-03-09'}
+{'municipio': 'Santa Cruz de Tenerife', 'dia_pico_2025': '2025-03-01'}
+=== 5. valores de prueba intactos
+{'peso_local_feb26': 76.8, 'turistas_dia_feb26': 680020}
+{'municipio': 'Antigua', 'presion_turistica': 262.8}
+{'municipio': 'San Bartolomé de Tirajana', 'presion_turistica': 232.5}
+{'municipio': 'Mogán', 'presion_turistica': 232.1}
+{'municipio': 'Santiago del Teide', 'presion_turistica': 191.1}
+{'municipio': 'Yaiza', 'presion_turistica': 187}
+{'total': 42959, 'posible_vacia': 5848, 'plazas': 25255}
+=== 5b. frente a la copia de seguridad: otras columnas cambiadas (0), y totales por isla y dia distintos (0)
+{'otras_cols_cambiadas': 0, 'filas_con_mercado_redistribuido': 64203, 'filas': 64240}
+{'isla_dia_distinto': 0, 'isla_dias': 5110}
+{'mercado_principal': 'Reino Unido', 'n': 1421}
+{'mercado_principal': 'Alemania', 'n': 650}
+{'mercado_principal': 'Países nórdicos', 'n': 41}
+=== 6. filas y tamaño de las tablas
+{'table_id': 'bbdo_campanas', 'row_count': 1, 'mb': 0}
+{'table_id': 'bbdo_mercados', 'row_count': 13, 'mb': 0}
+{'table_id': 'bbdo_municipios', 'row_count': 88, 'mb': 7.5}
+{'table_id': 'bbdo_origen_nacional_mensual', 'row_count': 8400, 'mb': 0.4}
+{'table_id': 'bbdo_periodos', 'row_count': 12, 'mb': 0}
+{'table_id': 'bbdo_presencia_diaria', 'row_count': 64240, 'mb': 9.4}
+{'table_id': 'bbdo_presencia_horaria', 'row_count': 101376, 'mb': 12.4}
+{'table_id': 'bbdo_presencia_mensual', 'row_count': 2112, 'mb': 179.2}
+{'table_id': 'bbdo_presencia_mercado_diaria', 'row_count': 835120, 'mb': 49.7}
+{'table_id': 'bbdo_presencia_mercado_mensual', 'row_count': 27456, 'mb': 2.4}
+{'table_id': 'bbdo_vivienda_vacacional', 'row_count': 42959, 'mb': 8}
