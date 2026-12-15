@@ -6,23 +6,28 @@ export interface Slide { title: string; sub: string; f: Partial<Filters> }
 /** The demo script (spec §11). The assistant step was dropped on purpose: a live LLM could break the demo. */
 export const SLIDES: Slide[] = [
   {
-    title: 'Su mapa enseña dónde vive la gente; el nuestro, dónde está el visitante.',
-    sub: 'Mercados · todas las islas · último mes. Visitantes medios al día en cada municipio.',
+    title: 'Dónde está cada día la población visitante',
+    sub: 'Visitantes medios al día en cada municipio, octubre 2026. El mercado, el periodo y la isla se cambian con un clic.',
     f: { tab: 'mercados' },
   },
   {
-    title: 'Un clic por mercado, y dos a la vez.',
-    sub: 'Reino Unido frente a Alemania en el invierno 2025-26: misma escala, dónde se reparte cada uno.',
+    title: 'La ficha de un municipio',
+    sub: 'Al hacer clic en un municipio se abre su ficha: de qué mercados depende, cómo evoluciona día a día y cuál fue su día pico. Santa Cruz de Tenerife en febrero 2026, con el pico del Carnaval.',
+    f: { tab: 'mercados', isla: 'Tenerife', periodo: '2026-02', municipio: '38038' },
+  },
+  {
+    title: 'Dos mercados, cara a cara',
+    sub: 'Reino Unido y Alemania en el invierno 2025-26, con la misma escala: dónde se concentra cada uno.',
     f: { tab: 'mercados', periodo: 'invierno_2025_26', mercado: 'reino_unido', mercado2: 'alemania' },
   },
   {
-    title: 'Lo que su pestaña de 30 minutos prometía.',
-    sub: 'Un día típico en Gran Canaria: el interior se llena a mediodía y el sur turístico se vacía.',
+    title: 'Un día típico, hora a hora',
+    sub: 'Gran Canaria en un día laborable de febrero 2026: cómo cambia la población presente en cada municipio a lo largo de las 24 horas.',
     f: { tab: 'dia', isla: 'Gran Canaria', periodo: '2026-02' },
   },
   {
-    title: '¿Funcionó la campaña?',
-    sub: 'Alemanes en La Palma, La Gomera y El Hierro durante la campaña, frente a las mismas fechas del año anterior.',
+    title: 'Medir el efecto de una campaña',
+    sub: 'Compara la presencia de un mercado durante las fechas de una campaña con las mismas fechas del año anterior, solo en las islas donde se hizo, y municipio a municipio. Aquí, un ejemplo ficticio: campaña de invierno en Alemania para La Palma, La Gomera y El Hierro, del 15/10 al 31/12/2025.',
     f: { tab: 'antes', camp: 'camp_invierno_alemania', mercado: 'alemania' },
   },
 ];
