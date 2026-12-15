@@ -3,7 +3,7 @@ import { DEFAULT_FILTERS, type Filters } from '../lib/state';
 
 export interface Slide { title: string; sub: string; f: Partial<Filters> }
 
-/** The demo script (spec §11). The assistant step joins when the assistant exists. */
+/** The demo script (spec §11). The assistant step was dropped on purpose: a live LLM could break the demo. */
 export const SLIDES: Slide[] = [
   {
     title: 'Su mapa enseña dónde vive la gente; el nuestro, dónde está el visitante.',
