@@ -277,3 +277,23 @@ button.hbar:hover { background: #f3f5f8; }
 .note.neutral { background: #f6f7f9; border-radius: 6px; padding: 6px 8px; color: var(--text-2); }
 .legend li i.round { width: 11px; height: 11px; border-radius: 50%; }
 .legend li .muted { font-size: 11px; }
+
+/* ---------- Presentar mode ---------- */
+.btn-present { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-present:hover { filter: brightness(1.15); }
+.app.presenting .pages, .app.presenting .data-date { display: none; }
+.present-bar { flex: none; display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.present-step { font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1; min-width: 56px; }
+.present-step span { font-size: 16px; color: var(--text-3); font-weight: 500; }
+.present-text { flex: 1; min-width: 0; }
+.present-text h1 { font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.present-text p { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.present-nav { display: flex; align-items: center; gap: 10px; }
+.present-dots { display: flex; gap: 6px; margin-right: 6px; }
+.present-dots button { width: 9px; height: 9px; border-radius: 50%; background: #d3d8df; padding: 0; }
+.present-dots button.on { background: var(--navy); transform: scale(1.25); }
+.present-exit { margin-left: 4px; font-size: 13px; }
+.present-exit kbd { font: inherit; font-size: 11px; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; color: var(--text-3); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-primary:hover { background: var(--navy); border-color: var(--navy); filter: brightness(1.15); }

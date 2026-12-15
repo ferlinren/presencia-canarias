@@ -30,7 +30,7 @@ const DIV_BREAKS = [-20, -10, -3, 3, 10, 20];
 const DIV_RAMP = ['#2f5f8f', '#6f9cc8', '#bcd4ea', '#f3f2ee', '#f7cfa0', '#ec9350', '#b8521c'];
 const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
 
-export default function DiaTipicoTab({ data, f, setF, fit }: { data: AppData; f: Filters; setF: SetF; fit: FitRequest }) {
+export default function DiaTipicoTab({ data, f, setF, fit, autoplay = false }: { data: AppData; f: Filters; setF: SetF; fit: FitRequest; autoplay?: boolean }) {
   const s = useScope(data, f);
   const per = data.periodoByKey.get(f.periodo)!;
   const [view, setView] = useState<MapViewState>(INITIAL_VIEW);
@@ -46,6 +46,9 @@ export default function DiaTipicoTab({ data, f, setF, fit }: { data: AppData; f:
     horaria(per.d0, per.d1).then((r) => !stale && setRows(r)).catch(() => !stale && setErr(true));
     return () => { stale = true; };
   }, [per.d0, per.d1]);
+
+  // in Presentar mode the day plays by itself, from midnight
+  useEffect(() => { if (autoplay && rows) { setHora(0); setPlaying(true); } }, [autoplay, rows]);
 
   // player
   useEffect(() => {

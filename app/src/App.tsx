@@ -7,6 +7,7 @@ import MercadosTab from './pages/MercadosTab';
 import DiaTipicoTab from './pages/DiaTipicoTab';
 import AntesDespuesTab from './pages/AntesDespuesTab';
 import PresionTab from './pages/PresionTab';
+import PresentBar, { SLIDES, slideFilters } from './components/Presenter';
 import { CANARIAS_BOUNDS, islandBounds, muniBounds, type FitRequest } from './components/MunicipiosMap';
 
 const TABS: { id: Tab; label: string; ready: boolean }[] = [
@@ -56,18 +57,27 @@ export default function App() {
     if (cod) setFit((p) => ({ bounds: muniBounds(data, cod)!, seq: p.seq + 1, maxZoom: 10.5 }));
   }, [data, setFilters]);
 
+  const presenting = page === 'presencia' && f.presentar >= 0 && f.presentar < SLIDES.length;
+  const goSlide = useCallback((i: number) => {
+    if (i < 0 || i >= SLIDES.length) return;
+    setFilters(slideFilters(i));
+  }, [setFilters]);
+  const exitPresent = useCallback(() => setFilters({ presentar: -1 }), [setFilters]);
+
   const onClear = () => {
     setFilters({ ...DEFAULT_FILTERS, tab: f.tab });
     if (!f.isla) setFit((p) => ({ bounds: CANARIAS_BOUNDS, seq: p.seq + 1 }));
   };
 
   return (
-    <div className="app">
-      <Header page={page} setPage={setPage} onInfo={() => setGlossary(true)} />
+    <div className={`app ${presenting ? 'presenting' : ''}`}>
+      <Header page={page} setPage={setPage} onInfo={() => setGlossary(true)} presenting={presenting}
+        onPresent={() => { setPage('presencia'); goSlide(0); }} onExit={exitPresent} />
       {page === 'movilidad' ? (
         <Movilidad />
       ) : (
         <>
+          {presenting ? <PresentBar i={f.presentar} go={goSlide} exit={exitPresent} /> : (
           <nav className="tabs" aria-label="Vistas de Presencia">
             {TABS.map((t) => (
               <button key={t.id} className={`tab ${f.tab === t.id ? 'on' : ''}`} onClick={() => setFilters({ tab: t.id })}>
@@ -75,6 +85,7 @@ export default function App() {
               </button>
             ))}
           </nav>
+          )}
           {error ? (
             <div className="state-msg error">
               <h2>No se han podido cargar los datos</h2>
@@ -88,11 +99,11 @@ export default function App() {
             </div>
           ) : (
             <>
-              <FilterBar data={data} f={f} setF={setFilters} onIsla={onIsla} onMunicipio={onMunicipio} onClear={onClear} />
+              {!presenting && <FilterBar data={data} f={f} setF={setFilters} onIsla={onIsla} onMunicipio={onMunicipio} onClear={onClear} />}
               {f.tab === 'mercados' ? (
                 <MercadosTab data={data} f={f} setF={setFilters} fit={fit} />
               ) : f.tab === 'dia' ? (
-                <DiaTipicoTab data={data} f={f} setF={setFilters} fit={fit} />
+                <DiaTipicoTab data={data} f={f} setF={setFilters} fit={fit} autoplay={presenting} />
               ) : f.tab === 'antes' ? (
                 <AntesDespuesTab data={data} f={f} setF={setFilters} fit={fit} />
               ) : f.tab === 'presion' ? (
@@ -104,12 +115,14 @@ export default function App() {
           )}
         </>
       )}
-      {glossary && <Glossary onClose={closeGlossary} />}
+      {glossary && !presenting && <Glossary onClose={closeGlossary} />}
     </div>
   );
 }
 
-function Header({ page, setPage, onInfo }: { page: Page; setPage: (p: Page) => void; onInfo: () => void }) {
+function Header({ page, setPage, onInfo, presenting, onPresent, onExit }: {
+  page: Page; setPage: (p: Page) => void; onInfo: () => void; presenting: boolean; onPresent: () => void; onExit: () => void;
+}) {
   return (
     <header className="topbar">
       <div className="brand">
@@ -125,9 +138,16 @@ function Header({ page, setPage, onInfo }: { page: Page; setPage: (p: Page) => v
       <div className="topbar-right">
         <span className="data-date">Datos hasta el 31/10/2026</span>
         <span className="demo-badge">DEMO · datos sintéticos</span>
-        <button className="info-btn" onClick={onInfo}>
-          <span aria-hidden>i</span> Cómo leer estos datos
-        </button>
+        {presenting ? (
+          <button className="btn" onClick={onExit}>Salir de la presentación</button>
+        ) : (
+          <>
+            <button className="info-btn" onClick={onInfo}>
+              <span aria-hidden>i</span> Cómo leer estos datos
+            </button>
+            <button className="btn btn-present" onClick={onPresent}><span aria-hidden>▶</span> Presentar</button>
+          </>
+        )}
       </div>
     </header>
   );

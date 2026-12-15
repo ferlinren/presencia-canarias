@@ -19,6 +19,8 @@ export interface Filters {
   /** Antes y después: 'before' period key ('' = same period last year) and campaign id */
   antes: string;
   camp: string;
+  /** Presentar mode: index of the script view, -1 = off */
+  presentar: number;
 }
 
 export const DEFAULT_FILTERS: Filters = {
@@ -32,6 +34,7 @@ export const DEFAULT_FILTERS: Filters = {
   tab: 'mercados',
   antes: '',
   camp: '',
+  presentar: -1,
 };
 
 interface Route { page: Page; filters: Filters }
@@ -52,6 +55,7 @@ function parseHash(): Route {
   if (p.get('tab')) f.tab = p.get('tab') as Tab;
   if (p.get('antes')) f.antes = p.get('antes')!;
   if (p.get('camp')) f.camp = p.get('camp')!;
+  if (p.get('presentar')) f.presentar = +p.get('presentar')! - 1;
   return { page, filters: f };
 }
 
@@ -67,6 +71,7 @@ function toHash({ page, filters: f }: Route) {
   if (f.metrica !== 'volumen') p.set('metrica', f.metrica);
   if (f.antes) p.set('antes', f.antes);
   if (f.camp) p.set('camp', f.camp);
+  if (f.presentar >= 0) p.set('presentar', String(f.presentar + 1));
   const qs = p.toString();
   return `#/${page}${qs ? `?${qs}` : ''}`;
 }
