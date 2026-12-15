@@ -1,9 +1,9 @@
 import { fmt } from '../lib/format';
 
-export default function Legend({ title, breaks, ramp, percent, note, compact }: {
-  title: string; breaks: number[]; ramp: string[]; percent?: boolean; note?: string; compact?: boolean;
+export default function Legend({ title, breaks, ramp, percent, note, compact, signed }: {
+  title: string; breaks: number[]; ramp: string[]; percent?: boolean; note?: string; compact?: boolean; signed?: boolean;
 }) {
-  const f = (v: number) => (percent ? `${v} %` : fmt(v));
+  const f = (v: number) => (percent ? `${signed && v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)} %` : fmt(v));
   const labels = ramp.map((_, i) =>
     i === 0 ? `< ${f(breaks[0])}` : i === ramp.length - 1 ? `≥ ${f(breaks[i - 1])}` : `${f(breaks[i - 1])} – ${f(breaks[i])}`,
   );

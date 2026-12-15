@@ -42,7 +42,7 @@ export default function FilterBar({ data, f, setF, onIsla, onMunicipio, onClear 
         </label>
         <MunicipioSearch data={data} f={f} onPick={onMunicipio} />
         <div className="filter-spacer" />
-        {compare ? (
+        {f.tab !== 'mercados' ? null : compare ? (
           <button className="btn" onClick={() => setF({ mercado2: null, metrica: 'volumen' })}>Salir de comparar</button>
         ) : (
           <button className="btn" onClick={startCompare}>
@@ -57,7 +57,9 @@ export default function FilterBar({ data, f, setF, onIsla, onMunicipio, onClear 
       </div>
 
       <div className="chips-row">
-        {compare ? (
+        {f.tab === 'dia' ? (
+          <p className="chips-note">La presencia por hora no se desglosa por mercado: esta vista muestra a toda la población presente.</p>
+        ) : compare ? (
           <div className="compare-pickers">
             <MarketSelect data={data} label="Mapa izquierdo" value={f.mercado!} other={f.mercado2!} onChange={(m) => setF({ mercado: m })} />
             <MarketSelect data={data} label="Mapa derecho" value={f.mercado2!} other={f.mercado!} onChange={(m) => setF({ mercado2: m })} />

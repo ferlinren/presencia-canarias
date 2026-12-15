@@ -9,6 +9,7 @@ import { fmt, pct, capitalize } from '../lib/format';
 import MunicipiosMap, { CANARIAS_BOUNDS, INITIAL_VIEW, islandBounds, muniBounds, type FitRequest } from '../components/MunicipiosMap';
 import { Segmented } from '../components/ui';
 import Legend from '../components/Legend';
+import Ficha from '../components/Ficha';
 import { CompareSummary, DiaSemana, Estacionalidad, Kpis, OrigenNacional, RankingMercados } from '../components/widgets';
 
 type SetF = (p: Partial<Filters>) => void;
@@ -161,6 +162,7 @@ export default function MercadosTab({ data, f, setF, fit }: { data: AppData; f: 
           </>
         ) : (
           <>
+            {f.municipio && <Ficha data={data} f={f} s={s} setF={setF} />}
             <Kpis data={data} f={f} s={s} />
             <RankingMercados data={data} f={f} s={s} setF={setF} />
             <Estacionalidad data={data} f={f} s={s} />
