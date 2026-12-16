@@ -11,6 +11,11 @@ export const SLIDES: Slide[] = [
     f: { tab: 'mercados' },
   },
   {
+    title: 'Quién está en cada municipio',
+    sub: 'Cada donut reparte la población presente al día entre residentes, visitantes regulares, canarios, peninsulares y baleares, e internacionales; su tamaño indica cuánta gente hay. Al pulsar un grupo en la leyenda se resalta en todos los municipios. Gran Canaria, octubre 2026.',
+    f: { tab: 'mercados', isla: 'Gran Canaria', poblacion: 'composicion' },
+  },
+  {
     title: 'La ficha de un municipio',
     sub: 'Al hacer clic en un municipio se abre su ficha: de qué mercados depende, cómo evoluciona día a día y cuál fue su día pico. Santa Cruz de Tenerife en febrero 2026, con el pico del Carnaval.',
     f: { tab: 'mercados', isla: 'Tenerife', periodo: '2026-02', municipio: '38038' },
