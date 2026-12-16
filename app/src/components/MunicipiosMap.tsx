@@ -205,7 +205,7 @@ export default function MunicipiosMap(p: Props) {
         <MaplibreMap mapStyle={BASEMAP} />
       </DeckGL>
       {hover && (
-        <div className="map-tooltip" style={{ left: Math.min(hover.x + 14, (size?.w ?? 9999) - 270), top: hover.y + 14 }}>
+        <div className="map-tooltip" style={{ left: Math.min(hover.x + 14, (size?.w ?? 9999) - 270), ...(size && hover.y > size.h / 2 ? { bottom: size.h - hover.y + 14 } : { top: hover.y + 14 }) }}>
           {p.tooltip(hover.cod)}
         </div>
       )}

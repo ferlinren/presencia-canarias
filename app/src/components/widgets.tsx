@@ -11,10 +11,10 @@ import { Card, Chart, Empty, Skeleton } from './ui';
 type SetF = (p: Partial<Filters>) => void;
 
 const popColor = (data: AppData, f: Filters, m: MercadoId | null = f.mercado) =>
-  f.poblacion === 'residentes' ? POB.residentes : f.poblacion === 'todos' ? '#5a4796' : m ? data.mercadoById.get(m)!.color : '#e0a400';
+  f.poblacion === 'residentes' ? POB.residentes : (f.poblacion === 'todos' || f.poblacion === 'composicion') ? '#5a4796' : m ? data.mercadoById.get(m)!.color : '#e0a400';
 
 const popNoun = (f: Filters, data: AppData) =>
-  f.poblacion === 'residentes' ? 'residentes' : f.poblacion === 'todos' ? 'personas presentes'
+  f.poblacion === 'residentes' ? 'residentes' : (f.poblacion === 'todos' || f.poblacion === 'composicion') ? 'personas presentes'
     : f.mercado ? data.mercadoById.get(f.mercado)!.gentilicio : 'visitantes';
 
 function VisitorsOnly({ setF, what = 'visitantes' }: { setF: SetF; what?: string }) {

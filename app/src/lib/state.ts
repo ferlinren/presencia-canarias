@@ -4,7 +4,7 @@ import { ULTIMO_MES } from '../data/model';
 
 export type Page = 'presencia' | 'movilidad';
 export type Tab = 'mercados' | 'dia' | 'antes' | 'presion';
-export type Poblacion = 'visitantes' | 'residentes' | 'todos';
+export type Poblacion = 'visitantes' | 'residentes' | 'todos' | 'composicion';
 export type Metrica = 'volumen' | 'cuota';
 
 export interface Filters {

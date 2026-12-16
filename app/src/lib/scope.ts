@@ -43,12 +43,12 @@ export function useScope(data: AppData, f: Filters): Scope {
 /** Value of the selected population (and market) in a row */
 export function popValue(r: PresRow, pob: Poblacion, mercado: MercadoId | null) {
   if (pob === 'residentes') return r.residentes;
-  if (pob === 'todos') return r.residentes + r.habituales + visitantes(r);
+  if (pob === 'todos' || pob === 'composicion') return r.residentes + r.habituales + visitantes(r);
   return visitantes(r, mercado);
 }
 export function popTotal(t: Totals, pob: Poblacion, mercado: MercadoId | null) {
   if (pob === 'residentes') return t.residentes;
-  if (pob === 'todos') return t.residentes + t.habituales + t.visitantes;
+  if (pob === 'todos' || pob === 'composicion') return t.residentes + t.habituales + t.visitantes;
   return mercado ? t.byMercado[mercado] : t.visitantes;
 }
 

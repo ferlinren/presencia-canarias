@@ -297,3 +297,18 @@ button.hbar:hover { background: #f3f5f8; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
 .btn-primary:hover { background: var(--navy); border-color: var(--navy); filter: brightness(1.15); }
+
+/* ---------- Composición ---------- */
+.tt-comp { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+.tt-comp th { font-weight: 600; color: var(--text-3); font-size: 11px; text-align: right; padding: 0 0 3px 8px; border-bottom: 1px solid var(--border); }
+.tt-comp th:first-child, .tt-comp td:first-child { text-align: left; padding-left: 0; }
+.tt-comp td { text-align: right; padding: 3px 0 3px 8px; white-space: nowrap; }
+.tt-comp td:first-child { display: flex; align-items: center; gap: 6px; white-space: normal; }
+.tt-comp .dot { width: 8px; height: 8px; flex: none; }
+.tt-comp tfoot td { border-top: 1px solid var(--border); font-weight: 700; }
+.comp-legend { max-width: 250px; }
+.comp-legend ul { gap: 1px; }
+.comp-legend li button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 3px 4px; border-radius: 5px; text-align: left; font-size: 12.5px; }
+.comp-legend li button:hover, .comp-legend li.on button { background: #f1f3f6; }
+.comp-legend li.on button { font-weight: 600; }
+.comp-legend li.dim { opacity: 0.45; }
