@@ -1,4 +1,4 @@
-import{c as N}from"./expression-Bl_GL2tO.js";import{c as f,d as v,r as m,f as k,A as M,e as V,h as L,b as S,G as z,i as y,j as R,C as $,k as _}from"./index-CQY63Mwn.js";import{l as fe}from"./index-CQY63Mwn.js";const B=`fn arithmetic_add(x: {TYPE}, y: {TYPE}) -> {TYPE} {
+import{c as N}from"./expression-Bl_GL2tO.js";import{c as f,d as v,r as m,f as k,A as M,e as V,h as L,b as S,G as z,i as y,j as R,C as $,k as _}from"./index-CVp_kv7G.js";import{l as fe}from"./index-CVp_kv7G.js";const B=`fn arithmetic_add(x: {TYPE}, y: {TYPE}) -> {TYPE} {
   return x + y;
 }
 
